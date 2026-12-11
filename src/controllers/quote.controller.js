@@ -45,13 +45,13 @@ const calculResidential = (req, res) => {
         // Calculate number of elevators required
         const numElevators = calculResidentialElevators(numberOfApartments, numberOfFloors);
         // Calculate total pricing based on number of elevators and tier
-        const pricing = calculTotalPricing(numElevators, tier);
+        const pricing = calculPricing(numElevators, tier);
 
         res.status(200).json({
             "Number of Elevators": numElevators,
             "Unit Price": pricing.unitPrice,
-            "Elevator Cost": pricing.elevatorCost,
-            "Installation Fee": pricing.installationFee,
+            "Elevator Cost": pricing.baseCost,
+            "Installation Fee": pricing.installationCost,
             "Total Cost": pricing.totalCost,
         });
     } catch (error) {
