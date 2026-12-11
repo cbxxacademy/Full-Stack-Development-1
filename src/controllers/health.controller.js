@@ -41,12 +41,8 @@ const error = (_req, res) => {
         // Intentionally throw an error to simulate server problems
         throw new Error('Internal Server Error - This is a simulated error response for front-end development purposes.');
     } catch (error) {
-        ResponseUtil.respondError(
-            res,
-            500,
-            null,
-            error.message
-        );
+        res.status(500);
+        ResponseUtil.respondError(res, null, error.message);
     }
 };
 
